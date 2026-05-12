@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Site Vitrine Complet</title>
+
+    <!-- ICONES -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+            color:#333;
+        }
+
+        /* HEADER */
+
+        header{
+            background:#0f172a;
+            color:white;
+            padding:20px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:15px;
+        }
+
+        nav a:hover{
+            color:#38bdf8;
+        }
+
+        /* SECTIONS */
+
+        section{
+            padding:70px 40px;
+        }
+
+        h1,h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#0f172a;
+        }
+
+        p{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        /* SERVICES */
+
+        .services{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .card i{
+            font-size:40px;
+            color:#0ea5e9;
+            margin-bottom:10px;
+        }
+
+        /* CONTACT + PARTENARIAT */
+
+        .box-container{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+            justify-content:center;
+        }
+
+        form, .box{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            width:300px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, textarea{
+            width:100%;
+            margin-bottom:10px;
+            padding:10px;
+        }
+
+        button{
+            background:#0ea5e9;
+            color:white;
+            border:none;
+            padding:10px;
+            width:100%;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0284c7;
+        }
+
+        /* PARTENARIAT */
+
+        .partner i{
+            font-size:40px;
+            color:#0ea5e9;
+            margin-bottom:10px;
+        }
+
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div><b>MonSite</b></div>
+
+        <nav>
+
+            <a href="#accueil">Accueil</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#contact">Contact</a>
+
+            <a href="#partenariat">Partenariat</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ACCUEIL -->
+
+    <section id="accueil">
+
+        <h1>Bienvenue sur mon site vitrine</h1>
+
+        <p>Site moderne HTML, CSS et JS combiné</p>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+        <h2>Nos Services</h2>
+
+        <div class="services">
+
+            <div class="card">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>Développement</h3>
+
+                <p>Création de site web moderne</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-mobile"></i>
+
+                <h3>Responsive</h3>
+
+                <p>Compatible mobile et PC</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <h3>Maintenance</h3>
+
+                <p>Support et mise à jour</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2>Contact</h2>
+
+        <div class="box-container">
+
+            <form id="contactForm">
+
+                <input type="text" id="nom" placeholder="Nom" required>
+
+                <input type="email" id="email" placeholder="Email" required>
+
+                <textarea id="message" placeholder="Message"></textarea>
+
+                <button type="submit">Envoyer</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- PARTENARIAT -->
+
+    <section id="partenariat">
+
+        <h2>Partenariat</h2>
+
+        <div class="box-container">
+
+            <div class="box partner">
+
+                <i class="fa-solid fa-building"></i>
+
+                <h3>Entreprise Tech</h3>
+
+                <button onclick="partenaire('Tech')">Rejoindre</button>
+
+            </div>
+
+            <div class="box partner">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <h3>Agence Web</h3>
+
+                <button onclick="partenaire('Web')">Rejoindre</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MonSite
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // FORM CONTACT
+
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            alert("Message envoyé avec succès !");
+
+            this.reset();
+
+        });
+
+        // PARTENARIAT
+
+        function partenaire(type){
+
+            alert("Demande envoyée pour : " + type);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
